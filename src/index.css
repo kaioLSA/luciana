@@ -113,7 +113,6 @@ body {
   position: relative;
   width: 100%;
   line-height: 0;
-  will-change: transform;
   z-index: 1;
 }
 
@@ -123,26 +122,6 @@ body {
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
-}
-
-/* sweeping light reflection over the gold logo */
-.shimmer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 55%;
-  height: 100%;
-  pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0) 35%,
-    rgba(255, 248, 230, 0.85) 50%,
-    rgba(255, 255, 255, 0) 65%,
-    transparent 100%
-  );
-  mix-blend-mode: screen;
-  filter: blur(2px);
 }
 
 /* thin decorative gold divider above the links */
@@ -256,7 +235,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer,
   .particles {
     display: none;
   }

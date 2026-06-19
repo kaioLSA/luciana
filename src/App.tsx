@@ -34,7 +34,6 @@ export default function App() {
   const hero = useRef<HTMLDivElement>(null);
   const aura = useRef<HTMLDivElement>(null);
   const particles = useRef<HTMLDivElement>(null);
-  const shimmer = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -75,18 +74,8 @@ export default function App() {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       tl.from(aura.current, { opacity: 0, scale: 0.6, duration: 1.4, ease: "power2.out" }, 0)
-        .from(
-          hero.current,
-          {
-            opacity: 0,
-            scale: 1.08,
-            yPercent: -4,
-            clipPath: "inset(0% 0% 100% 0%)",
-            duration: 1.3,
-            ease: "power4.out",
-          },
-          0.15
-        )
+        // hero (photo + logo) only fades in — it never moves or scales
+        .from(hero.current, { opacity: 0, duration: 1.1, ease: "power2.out" }, 0.15)
         .from(
           ".title-line",
           { opacity: 0, scaleX: 0, duration: 0.9, ease: "power2.out" },
@@ -106,35 +95,12 @@ export default function App() {
         )
         .from(".credit", { opacity: 0, y: 12, duration: 0.6 }, "-=0.3");
 
-      // ---- one-off shimmer sweep, looping over the gold logo ----------
-      if (shimmer.current && !reduce) {
-        gsap.fromTo(
-          shimmer.current,
-          { xPercent: -130 },
-          {
-            xPercent: 130,
-            duration: 1.6,
-            ease: "power1.inOut",
-            repeat: -1,
-            repeatDelay: 4.5,
-            delay: 1.6,
-          }
-        );
-      }
-
-      // ---- ambient breathing on aura + hero ---------------------------
+      // ---- ambient breathing on the background aura only --------------
       if (!reduce) {
         gsap.to(aura.current, {
           scale: 1.12,
           rotate: 8,
           duration: 9,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true,
-        });
-        gsap.to(hero.current, {
-          scale: 1.012,
-          duration: 6,
           ease: "sine.inOut",
           repeat: -1,
           yoyo: true,
@@ -155,10 +121,8 @@ export default function App() {
         });
       }
 
-      // ---- mouse / device parallax ------------------------------------
+      // ---- mouse / device parallax (background only — hero stays put) -
       if (!reduce) {
-        const xHero = gsap.quickTo(hero.current, "x", { duration: 0.8, ease: "power3" });
-        const yHero = gsap.quickTo(hero.current, "y", { duration: 0.8, ease: "power3" });
         const xAura = gsap.quickTo(aura.current, "xPercent", { duration: 1.2, ease: "power3" });
         const yAura = gsap.quickTo(aura.current, "yPercent", { duration: 1.2, ease: "power3" });
         const xDust = gsap.quickTo(particles.current, "x", { duration: 1.5, ease: "power3" });
@@ -167,8 +131,6 @@ export default function App() {
         const onMove = (e: PointerEvent) => {
           const cx = (e.clientX / window.innerWidth - 0.5) * 2;
           const cy = (e.clientY / window.innerHeight - 0.5) * 2;
-          xHero(cx * 10);
-          yHero(cy * 8);
           xAura(cx * 6);
           yAura(cy * 6);
           xDust(cx * 22);
@@ -216,7 +178,6 @@ export default function App() {
             src={`${import.meta.env.BASE_URL}hero.png`}
             alt="Luciana Reis — Personal Organizer"
           />
-          <div className="shimmer" ref={shimmer} />
         </div>
 
         <div className="title-line" />
